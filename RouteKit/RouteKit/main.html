@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d0a">
+<title>RouteKit – товари для подорожей та активного відпочинку</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Roboto+Slab:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="hdr"><div class="w nav">
+  <a class="logo" href="#/"><span class="logo-mark"><i data-ic="mountain"></i></span>Route<b>Kit</b></a>
+  <nav class="links" id="navLinks">
+    <a href="#/" data-s="catalog">Каталог</a>
+    <a href="#/" data-s="kits">Набори</a>
+    <a href="#/" data-s="builder">Автопідбір</a>
+    <a href="#/orders" data-r="orders" class="hidden" id="navOrders">Мої замовлення</a>
+    <a href="#/admin" data-r="admin" class="hidden" id="navAdmin">Адмін-панель</a>
+  </nav>
+  <div class="hd-r">
+    <a class="icon-btn user-chip" id="userBtn" href="#/login"><i data-ic="user"></i><span class="nm">Увійти</span></a>
+    <a class="cart-btn" id="cartBtn" href="#/cart"><i data-ic="cart"></i><span class="t">Кошик</span> <span class="n" id="cnt">0</span></a>
+  </div>
+</div></header>
+
+<main>
+<!-- ===== Головна ===== -->
+<div id="home">
+  <div class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="fog"></div>
+    <canvas id="embers"></canvas>
+    <div class="w hero-in">
+      <div class="eyebrow">сезон 2026 вже відкрито</div>
+      <h1>Усе необхідне<br>для твоєї наступної <span class="fire">пригоди</span></h1>
+      <p>Рюкзаки, намети, спальники та спорядження для кемпінгу й походів – в одному місці. Обирай готовий набір або дозволь нам зібрати комплект під твій бюджет.</p>
+      <div class="hero-cta">
+        <a class="btn lg" href="#/" data-s="catalog">Перейти до каталогу</a>
+        <a class="btn ghost lg" href="#/" data-s="builder"><i data-ic="zap"></i> Підібрати комплект</a>
+      </div>
+      <div class="stats">
+        <div><b>50+</b><span>товарів у каталозі</span></div>
+        <div><b>3</b><span>готові набори</span></div>
+        <div><b>1–2 дні</b><span>доставка по Україні</span></div>
+        <div><b>12 міс.</b><span>гарантії</span></div>
+      </div>
+      <div class="tiles">
+        <a class="tile" data-go="0" style="background-image:url(img/tile0.jpg)"><span>Рюкзаки та сумки</span></a>
+        <a class="tile" data-go="1" style="background-image:url(img/tile1.jpg)"><span>Намети та спальники</span></a>
+        <a class="tile" data-go="2" style="background-image:url(img/tile2.jpg)"><span>Термоси та посуд</span></a>
+        <a class="tile" data-go="3" style="background-image:url(img/tile3.jpg)"><span>Ліхтарі та лампи</span></a>
+        <a class="tile" data-go="4" style="background-image:url(img/tile4.jpg)"><span>Каремати</span></a>
+        <a class="tile" data-go="5" style="background-image:url(img/tile5.jpg)"><span>Зарядні пристрої</span></a>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#/" data-s="catalog" aria-label="Гортати вниз"><i></i></a>
+  </div>
+
+  <section id="catalog"><div class="w">
+    <div class="sec-h rv"><span class="eyebrow">наш каталог</span><h2>Спорядження</h2><p class="sub" id="catSub">Товари для подорожей, туризму та кемпінгу</p></div>
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <div class="search">
+        <input type="search" id="q" placeholder="Пошук товару…">
+        <select id="sort">
+          <option value="">За замовчуванням</option>
+          <option value="asc">Спочатку дешевші</option>
+          <option value="desc">Спочатку дорожчі</option>
+          <option value="name">За назвою</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid prods" id="prods"></div>
+  </div></section>
+
+  <section class="alt" id="kits"><div class="w">
+    <div class="sec-h rv"><span class="eyebrow">коли не хочеться думати</span><h2>Готові набори</h2><p class="sub">Не треба думати, що брати – все вже підібрано досвідченими туристами</p></div>
+    <div class="grid kits" id="kitList"></div>
+  </div></section>
+
+  <section id="builder"><div class="w">
+    <div class="sec-h rv"><span class="eyebrow">автопідбір</span><h2>Зберемо комплект за тебе</h2><p class="sub">Вкажи тип відпочинку, кількість людей і бюджет – ми зберемо найкращий комплект, який вкладається в суму</p></div>
+    <div class="builder">
+      <div class="form rv">
+        <div><label>Куди вирушаєш?</label><div class="chips" id="trips" style="margin:10px 0 0">
+          <button class="chip on" data-t="k"><i data-ic="tent"></i> Кемпінг</button><button class="chip" data-t="g"><i data-ic="mountain"></i> Похід у гори</button><button class="chip" data-t="s"><i data-ic="car"></i> Коротка подорож</button></div></div>
+        <div class="two">
+          <div><label for="ppl">Скільки людей</label><select id="ppl"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+          <div><label for="bud">Бюджет, ₴</label><input type="number" id="bud" value="8000" min="0" step="500"></div>
+        </div>
+        <div><label>Що в тебе вже є? <span class="muted" style="font-weight:500">(не купуватимемо)</span></label><div class="chips" id="owned" style="margin:10px 0 0"></div></div>
+      </div>
+      <div class="res rv"><div class="res-h"><span class="eyebrow">твій комплект</span></div><div id="rows"></div><div class="rt"><span>Разом</span><b id="tot"></b></div><div class="msg" id="msg"></div>
+        <button class="btn block" id="addSet">Додати комплект у кошик</button></div>
+    </div>
+  </div></section>
+
+  <section class="alt" id="why"><div class="w">
+    <div class="sec-h rv"><span class="eyebrow">чому ми</span><h2>Чому RouteKit</h2><p class="sub">Підготовка до подорожі без стресу</p></div>
+    <div class="grid adv">
+      <div class="rv"><i class="adv-i" data-ic="backpack"></i><b>Великий вибір</b><p>Від рюкзаків до дрібниць для кемпінгу.</p></div>
+      <div class="rv"><i class="adv-i" data-ic="compass"></i><b>Зручний каталог</b><p>Пошук, фільтри та сортування.</p></div>
+      <div class="rv"><i class="adv-i" data-ic="tent"></i><b>Готові набори</b><p>Для кемпінгу, гір і коротких поїздок.</p></div>
+      <div class="rv"><i class="adv-i" data-ic="wallet"></i><b>Під твій бюджет</b><p>Підберемо комплект на потрібну суму.</p></div>
+      <div class="rv"><i class="adv-i" data-ic="truck"></i><b>Доставка по Україні</b><p>Безкоштовно від 3 000 ₴.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="w">
+    <div class="sec-h rv"><span class="eyebrow">як це працює</span><h2>Три кроки до пригоди</h2></div>
+    <div class="grid steps">
+      <div class="rv"><b>Обери тип відпочинку</b><span>Кемпінг, гори чи коротка поїздка.</span></div>
+      <div class="rv"><b>Готовий набір або свій комплект</b><span>Зміни склад під себе та бюджет.</span></div>
+      <div class="rv"><b>Оплати й вирушай</b><span>Доставка по всій Україні.</span></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="w"><div class="cta rv">
+    <span class="eyebrow">вогнище вже чекає</span>
+    <h2>Усе необхідне для твоєї наступної пригоди</h2>
+    <a class="btn lg" href="#/" data-s="kits">Почати підготовку</a>
+  </div></div></section>
+</div>
+
+<!-- ===== Інші сторінки (товар, кошик, оплата, вхід, адмінка) малює index.js ===== -->
+<div id="view" class="hidden"></div>
+</main>
+
+<footer><div class="w foot">
+  <div><a class="logo" href="#/"><span class="logo-mark"><i data-ic="mountain"></i></span>Route<b>Kit</b></a><p class="muted">Спорядження для подорожей, туризму та кемпінгу. Навчальний прототип, оплата демонстраційна.</p></div>
+  <div><b>Магазин</b><a href="#/" data-s="catalog">Каталог</a><a href="#/" data-s="kits">Готові набори</a><a href="#/" data-s="builder">Автопідбір</a></div>
+  <div><b>Акаунт</b><a href="#/login">Вхід</a><a href="#/cart">Кошик</a><a href="#/orders">Мої замовлення</a></div>
+  <div><b>Контакти</b><span><i data-ic="truck"></i> Доставка по всій Україні</span><span><i data-ic="headset"></i> Підтримка 9:00–21:00</span><a href="#/credits"><i data-ic="camera"></i> Фото товарів: джерела</a><span>© 2026 RouteKit</span></div>
+</div></footer>
+<div id="toast"></div>
+<div id="modalRoot"></div>
+
+<script src="index.js"></script>
+</body>
+</html>
